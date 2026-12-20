@@ -1,0 +1,323 @@
+2ND GLOBAL AI SUMMIT 2027  |  LOCAL SETUP AND FEATURE GUIDE
+GLA University, Greater Noida Campus  |  30 January to 1 February 2027
+Repository  https://github.com/foxDev-code/AI-SUMMIT-WEB
+
+This file is a guide for people. npm reads package.json and package-lock.json.
+You can run the site without a database, backend, login, API key or .env file.
+The project includes the models, images, shaders and font dependencies. You
+do not need Blender, a 3D editor, Python, Docker or a global Vite installation.
+
+1. QUICK START
+==============
+
+If Node.js, npm and Git are already installed, open a terminal in the folder
+where you want to keep the project. Run each line separately.
+
+    git clone https://github.com/foxDev-code/AI-SUMMIT-WEB.git
+    cd AI-SUMMIT-WEB
+    npm ci --include=dev --include=optional
+    npm run dev -- --host 127.0.0.1 --port 4174 --strictPort
+
+Open http://127.0.0.1:4174/ in a browser. Keep the terminal running.
+You should see the summit landing page. Choose Menu to reach all 11 pages.
+Press Ctrl+C in that terminal to stop the server.
+
+Already have a project folder? Skip the clone. Open a terminal in the folder
+that contains package.json and package-lock.json. Install once, then run the
+dev command. On later visits just run the dev command in that folder.
+
+2. FIRST-TIME SETUP ON WINDOWS, macOS OR LINUX
+==============================================
+
+Tested environment
+    Windows, Node.js v22.19.0, npm 10.9.3 and Microsoft Edge.
+    Use Node 22.19.0 to reproduce this setup, or a compatible newer LTS.
+    The same npm commands apply on macOS and Linux. Those platforms were
+    not tested in this release.
+
+Install
+    Windows   Install Node.js with npm from https://nodejs.org/ and Git from
+              https://git-scm.com/downloads if cloning. Reopen PowerShell
+              or Command Prompt after installation.
+    macOS     Install the Node.js package for your Mac and Git. Open Terminal.
+              If you use a version manager, select Node 22.19.0 in this shell.
+    Linux     Install a matching Node.js version including npm, and Git from
+              your distribution or its supported tooling. Check the actual
+              Node version because some distribution defaults are older.
+
+Check the tools in the same terminal used to run the site.
+
+    node --version
+    npm --version
+    git --version
+
+No Git? On the repository page select Code > Download ZIP. Extract it fully.
+Open the extracted AI-SUMMIT-WEB-main folder containing package.json. Start
+with the npm ci line in section 1. Do not run commands inside the ZIP viewer.
+
+Use a normal writable folder. You need network access for the first download
+and npm install. npm ci installs the locked versions, replaces node_modules
+and includes the platform-specific build tools. Keep package-lock.json.
+When changing machines or CPU architectures, install again on the new system.
+Copying node_modules between systems can break the build.
+
+Use a recent browser with JavaScript enabled. A working WebGL 2 graphics
+context and browser hardware acceleration are recommended for 3D. The
+site has still artwork for lower-capability and reduced-motion devices.
+Set the computer clock correctly for countdowns and registration deadlines.
+
+3. DEVELOPMENT, CHECKS AND PRODUCTION PREVIEW
+=============================================
+
+Development
+    The dev server reloads changes as you edit. Open the website over HTTP.
+    Double-clicking index.html cannot run the Vite source modules.
+    Use a second terminal in the same project folder for checks.
+
+    npm test
+    npm run lint
+    npm run build
+    npm run preview -- --host 127.0.0.1 --port 4180 --strictPort
+
+What each step does
+    npm test          Runs test.mjs with Node's TypeScript stripping support.
+                      Checks dates, schedule order, calendar output, overnight
+                      times, track names and required parts of the GLB models.
+    npm run lint      Runs TypeScript without emitting files. Also checks for
+                      unused variables and parameters.
+    npm run build     Type-checks, builds with Vite and runs metadata.mjs.
+                      Produces dist/ with assets and 11 HTML entry points.
+    npm run preview   Serves the last build. Open http://127.0.0.1:4180/
+                      and refresh http://127.0.0.1:4180/competitions/ directly.
+                      Rebuild after source or environment changes. Ctrl+C stops it.
+
+Optional Astryx diagnostics after a build
+    npx --no-install astryx doctor --built dist
+
+For a local copy that only needs to display the site, build on one computer
+and copy the entire dist folder. Serve its contents at the root of a static
+HTTP server with directory indexes enabled. The viewing browser needs no npm.
+Keep assets and nested page folders together. The server must resolve
+/agenda/ to /agenda/index.html. The source assumes root-relative paths, so
+a repository subfolder such as /AI-SUMMIT-WEB/ needs path changes to host.
+Pushing the source to GitHub does not start a hosted website.
+
+4. OPTIONAL CONFIGURATION
+==========================
+
+For local viewing you can skip this entire section. To configure the project,
+copy .env.example to .env.local beside package.json only if .env.local does
+not already exist. Use the command for your shell.
+
+    PowerShell       Copy-Item .env.example .env.local
+    Command Prompt   copy .env.example .env.local
+    macOS / Linux    cp .env.example .env.local
+
+The two settings start blank.
+
+    VITE_REGISTRATION_URL=
+    SITE_URL=
+
+VITE_REGISTRATION_URL
+    Paste the approved HTTPS Unstop listing after the equals sign. The app
+    accepts unstop.com and its subdomains. An empty or invalid value shows
+    the coming-soon message before the deadline. The registration button
+    disappears at 00:00 IST on 26 January 2027. The advertised opening date
+    is 20 December 2026. Only the closing cutoff is enforced by this website.
+    Registration and participant records are handled on Unstop.
+
+SITE_URL
+    For a public build, enter the final HTTPS origin without a path, query,
+    credentials or fragment. Leave it empty for local use. The build uses
+    the origin for canonical links, social metadata, sitemap.xml and the
+    sitemap entry in robots.txt. It does not set the dev server address.
+
+Restart the dev server after changing .env.local. Rebuild and restart preview
+to see production changes. VITE_ values are readable in the browser. Keep
+secrets out of the frontend, public/ and Git. Only .env.example is shared.
+
+5. PAGE-BY-PAGE WALKTHROUGH
+============================
+
+Use the paths below after http://127.0.0.1:4174 or the preview origin.
+Open Menu, use Tab to preview destinations and Escape to close. Each page
+has its own URL. Browser Back and direct links work across pages.
+
+01  /                 Home
+    Drag the sky to turn the black hole and double-click to reset the view.
+    Switch Night to Dawn. Scroll down to reveal the first edition and scroll
+    back to reverse. View highlights opens the recap. Enter the summit goes
+    to About. View agenda opens the schedule. The countdown follows the
+    computer clock. The event runs from 08:00 IST on 30 January 2027 to
+    18:30 IST on 1 February. The live display can show the current session.
+
+02  /about/           Summit overview
+    Drag the moon. Hover or focus a date to change the particle globe.
+    Compare the competitions or jump to the matching session in the agenda.
+
+03  /competitions/    Agentathon and Hackathon
+    Rotate the models. Trigger the robot wave and separate or reassemble
+    the processor. Expand the briefs and judging information. Follow the
+    competition links to the filtered programme.
+
+04  /tracks/          Hackathon tracks
+    Choose AI with Cyber, AI with Cloud or AI with IoT. Switch tracks with
+    the controls, arrow keys or a swipe. Use Explore in 3D, drag to rotate,
+    then Show artwork. On the fallback path, View model displays a still.
+    The illustrations cover classification, retrieval and
+    motion control. They are examples, not official problem statements.
+
+05  /agenda/          Three days and 32 programme entries
+    Change day, search, filter by competition or session type, expand a
+    session and bookmark it. My schedule shows saved sessions. Clear filters
+    to restore the full view. Copy a link, download an .ics file for a
+    calendar app or open Google Calendar. Check tentative times before travel.
+    Try /agenda/?event=Agentathon, /agenda/?event=Hackathon and /agenda/#final.
+    Sessions use Indian Standard Time (UTC+05:30). Imported calendar entries
+    may display in your calendar's local timezone.
+
+06  /speakers/        Panels and guest lecture
+    Follow the session links. Speaker names and profiles are pending.
+    Approved profiles can be added in src/Lineup.tsx.
+
+07  /workshops/       Workshop announcements
+    Check the current announcement and links to both competitions. Detailed
+    workshop listings will appear when organizer data is supplied.
+
+08  /venue/           Greater Noida campus
+    Use the campus beacon to fly into the Leaflet map and view the marker.
+    Zoom, copy the address, open directions or select Back to orbit.
+    OpenStreetMap provides online tiles. Google Maps handles directions.
+
+09  /faq/             Common questions
+    Search, expand answers and use Show all questions after an empty search.
+
+10  /register/        Application information and souvenir
+    Check team sizes and deadlines. Use the official link when available.
+    Select Preview my pass, enter a display name of 1 to 42 characters and
+    choose Agentathon or a Hackathon track. Download preview saves a local
+    summit-preview.png. The preview gives no admission and submits no entry.
+    WhatsApp sharing includes the current site origin. A localhost address
+    will not work for recipients on other devices.
+
+11  /highlights/      First edition recap
+    Open the photos, use previous and next or keyboard arrows and close
+    with Escape. The film and organizer reports open on external websites.
+
+6. PHONE PREVIEW, STORAGE AND CONNECTIVITY
+===========================================
+
+On a desktop, with the dev server running, visit
+    http://127.0.0.1:4174/review/watch.html?devices
+
+This compares the same page at desktop and 390 x 844 CSS pixels. Use the
+section buttons to switch both views. The separate original-vs-redesign mode
+requires the older project running on 127.0.0.1:4173. That older project is
+not included. The review tool stays out of dist/.
+
+To try a real phone on a trusted private Wi-Fi network, stop the localhost
+preview first. Build and serve the production preview on the network.
+
+    npm run build
+    npm run preview -- --host 0.0.0.0 --port 4180 --strictPort
+
+Find the computer's Wi-Fi IPv4 address in network settings. On the phone
+open the Network URL printed by Vite, for example http://192.168.1.20:4180/.
+Replace the example IP with the computer's address. Both devices must be on
+the same reachable network. Allow private-network access only if needed.
+Stop with Ctrl+C when done. Do not forward the port to the internet.
+
+Bookmarks use browser localStorage under summit-2027-saved. They sync across
+tabs on the same browser origin. Different ports, hostnames, profiles or
+devices keep separate lists. Private browsing or clearing site data can
+erase them. Pass creation uses the browser canvas. Map tiles, film, reports,
+directions, Unstop, WhatsApp and Google Calendar require internet access.
+There is no project backend, cloud bookmark sync or offline service worker.
+
+7. PROJECT FILES AND LIBRARIES
+===============================
+
+    package.json, package-lock.json   Scripts, dependencies and exact versions.
+    index.html, metadata.mjs          Entry page, event metadata and build routes.
+    vite.config.ts, tsconfig.json     Build plugins and TypeScript settings.
+    src/main.tsx, src/style.css       Page layout, menu, transitions, pass and UI.
+    src/event.ts, src/Agenda.tsx      Times, FAQs, tracks, calendar and bookmarks.
+    src/Competitions.tsx              Rules, prizes and interactive stage controls.
+    src/Lineup.tsx                    Speaker and workshop content.
+    src/Cosmos.tsx, src/horizon.glsl  Black hole and sky rendering.
+    src/Moon.tsx, src/Scene.tsx       Moon and particle scenes.
+    src/MachineScene.tsx              Competition models and interactions.
+    src/Exhibit.tsx                   Track demonstrations.
+    src/Orbit.tsx, src/Fallback.tsx   Motion effects and scene fallback handling.
+    src/CampusMap.tsx                 Campus marker, tiles and map movement.
+    public/                           Images, logos, manifest, recap and GLB assets.
+    art/                              Editable Sculta model sources.
+    test.mjs, review/watch.html       Automated checks and local visual comparison.
+
+React and React DOM render the UI. TypeScript checks the code and Vite runs
+development and production builds. Tailwind CSS, Astryx, StyleX, custom CSS,
+Geist, IBM Plex Mono and Lucide provide styling, fonts and icons. Three.js,
+React Three Fiber and Drei support 3D. GSAP, ScrollTrigger, Motion and Lenis
+handle animation and scrolling. Leaflet displays the map. React Hook Form
+and Zod handle form state and validation. npm installs these dependencies.
+
+For event changes, check src/event.ts, src/Competitions.tsx, src/Lineup.tsx,
+src/main.tsx, index.html and test.mjs together. Then rerun section 3.
+Keep the internal event plan outside public/ and the repository.
+
+8. TROUBLESHOOTING AND UPDATES
+===============================
+
+    node or npm not found
+        Reopen the terminal after installing Node. Check node --version.
+        If PowerShell blocks npm.ps1, use npm.cmd and npx.cmd or run the
+        commands in Command Prompt. No policy change is required.
+
+    Missing package.json or lockfile
+        Check the current folder with dir on Windows or ls on macOS/Linux.
+        Enter the extracted project folder containing both files.
+
+    Unknown --experimental-strip-types or unsupported engine
+        Switch to the tested Node version and run npm ci again.
+
+    Cannot load a native binding or install fails
+        Check internet access to registry.npmjs.org and available disk space.
+        Stop the dev server. Run npm ci --include=dev --include=optional
+        in this folder on the target computer. Do not omit development or
+        optional packages. Keep the committed lockfile.
+
+    Port already in use
+        Stop your old server or change --port 4174 to --port 4175.
+        Use the matching browser URL. --strictPort prevents silent changes.
+
+    Blank page, broken images or refresh returns 404
+        Use the server URL. Check JavaScript and the browser console. Make
+        sure the full dist folder is served at the root with directory indexes.
+
+    A scene shows artwork only
+        Touch the home page once on a touchscreen. The full WebGL path checks
+        for WebGL 2, a viewport at least 360 CSS pixels wide, four or more
+        reported logical processors and no reduced-motion preference.
+        Some scenes start only when visible or after Explore in 3D. Check
+        acceleration and graphics drivers. Reduced motion intentionally
+        shortens effects and may skip 3D.
+
+    Clipboard or map unavailable
+        Use localhost, 127.0.0.1 or HTTPS for clipboard access. Plain HTTP
+        on a LAN address can block it. Check the site's permissions. If map
+        tiles fail, use the printed address or open the directions link.
+
+    Old data or missing registration link
+        Check the system date, approved URL and .env.local spelling. Restart
+        Vite. Rebuild if using preview. Some content is intentionally pending.
+
+    Update an existing Git clone
+        Save your own edits first. Stop the server, then run these commands.
+
+        git pull --ff-only
+        npm ci --include=dev --include=optional
+        npm run dev -- --host 127.0.0.1 --port 4174 --strictPort
+
+        If Git reports a conflict or divergent history, preserve your changes
+        and resolve the branch differences before updating. ZIP users can
+        download the new version into a separate folder and repeat section 1.
